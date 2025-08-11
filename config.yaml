@@ -1,0 +1,38 @@
+exchange: binance
+market_type: spot
+testnet: true
+symbol: BTC/USDT
+
+# Multi-timeframe
+timeframes:
+  low: 5m     # timeframe chính để vào lệnh
+  mid: 15m    # xác nhận động lượng
+  high: 1h    # xác nhận xu hướng
+
+base_currency: USDT
+max_leverage: 1
+
+strategy:
+  name: triple_tf_rsi_macd_ema
+  params:
+    ema_high_period: 200   # EMA 200 trên 1h
+    macd_fast: 12
+    macd_slow: 26
+    macd_signal: 9
+    rsi_period: 14
+    rsi_buy: 35
+
+risk:
+  max_position_usd: 200
+  max_drawdown_pct: 0.2
+  risk_per_trade_pct: 0.005   # 0.5%
+  stop_loss_method: atr
+  atr_period: 14
+  atr_mult: 1.5
+  take_profit_pct: 0.02       # 2%
+
+backtest:
+  start: "2024-01-01"
+  end:   "2024-12-31"
+  initial_capital: 10000
+  fee_pct: 0.0004
